@@ -20,7 +20,7 @@ Teknodoz Remote, açık kaynak [RustDesk](https://github.com/rustdesk/rustdesk) 
 
 ## Sürüm çıkarma
 
-1. `flutter/lib/teknodoz/update_check.dart` içinde `kTeknodozBuild` (+1) ve `kTeknodozVersion` değerlerini artır.
+1. `flutter/lib/teknodoz/update_check.dart` içinde `kTeknodozBuild` değerini 1 artır (görünen sürüm `1.0.<build>` olur).
 2. Commit + `git tag td-<build>` + `git push origin td-<build>`.
 3. Actions bitince Release'te `rustdesk-<ver>-x86_64.exe` ve `rustdesk-<ver>-aarch64-signed.apk` oluşur; remote.ortakofis.org otomatik olarak bu sürümü sunar ve uygulamalar güncellemeyi görür.
 
