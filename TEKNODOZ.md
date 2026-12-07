@@ -15,6 +15,7 @@ Teknodoz Remote, açık kaynak [RustDesk](https://github.com/rustdesk/rustdesk) 
 | İkon / logo | `flutter/android/.../mipmap-*`, `flutter/assets/icon.*`, `flutter/assets/logo.png`, `flutter/windows/runner/resources/app_icon.ico`, `res/*` | Teknodoz O + ^ ikonu, wordmark logo (`res/teknodoz-logo.svg`) |
 | Tema | `flutter/lib/common.dart` (MyTheme.accent/button) | Marka mavisi `#2D89FA` |
 | Güncelleme | `flutter/lib/teknodoz/update_check.dart` + hook'lar | Açılışta `remote.ortakofis.org/api/update` kontrolü, "Güncelle" ile indirme; Ayarlar → Hakkında → "Güncellemeleri denetle" |
+| Masaüstü menü çubuğu | `flutter/lib/teknodoz/desktop_menu_bar.dart`, `desktop/pages/desktop_home_page.dart` | Dosya (Ayarlar, Ağ, Güvenlik, Çıkış) · Düzen (Kimlik/Parola kopyala) · Yardım (Güncellemeleri denetle, site, tarayıcıdan bağlan, kaynak kodu, Hakkında ve emeği geçenler) |
 | Alt menü | `flutter/lib/teknodoz/devices_page.dart`, `mobile/pages/home_page.dart` | "Cihazlarım" sekmesi (son/favori/keşfedilen cihazlar) |
 | CI | `.github/workflows/teknodoz-release.yml` | `td-N` tag'i → upstream build matrisi → GitHub Release |
 
