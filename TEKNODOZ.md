@@ -10,7 +10,7 @@ Teknodoz Remote, açık kaynak [RustDesk](https://github.com/rustdesk/rustdesk) 
 
 | Alan | Dosya | Değişiklik |
 |---|---|---|
-| Sunucu + key + uygulama adı | `src/teknodoz.rs`, `src/common.rs` (1 satır hook) | `rustdesk.ortakofis.org` ve public key varsayılan; `APP_NAME = TeknodozRemote` (custom-client modu → upstream güncelleyici kapalı) |
+| Sunucu + key + API + uygulama adı | `src/teknodoz.rs`, `src/common.rs` (1 satır hook) | `rustdesk.ortakofis.org`, public key ve hesap/adres defteri API'si `https://remote-api.ortakofis.org` (lejianwen/rustdesk-api) varsayılan; `APP_NAME = TeknodozRemote` (custom-client modu → upstream güncelleyici kapalı) |
 | Android kimliği | `flutter/android/app/build.gradle`, `AndroidManifest.xml` | `applicationId com.teknodoz.remote`, etiket "Teknodoz Remote" (RustDesk ile yan yana kurulabilir) |
 | İkon / logo | `flutter/android/.../mipmap-*`, `flutter/assets/icon.*`, `flutter/assets/logo.png`, `flutter/windows/runner/resources/app_icon.ico`, `res/*` | Teknodoz O + ^ ikonu, wordmark logo (`res/teknodoz-logo.svg`) |
 | Tema | `flutter/lib/common.dart` (MyTheme.accent/button) | Marka mavisi `#2D89FA` |

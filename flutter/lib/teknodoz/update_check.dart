@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../common.dart';
 
 /// Bump together with the release tag (e.g. tag `td-3` -> build 3).
-const int kTeknodozBuild = 1;
+const int kTeknodozBuild = 2;
 const String kTeknodozVersion = '1.0.$kTeknodozBuild';
 const String kTeknodozSite = 'https://remote.ortakofis.org';
 
