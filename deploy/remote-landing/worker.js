@@ -97,8 +97,13 @@ async function getLatestRelease(ctx) {
 }
 
 async function handleDownload(platform, ctx) {
-  const release = await getLatestRelease(ctx);
-  const asset = release.assets.find((a) => ASSET_MATCHERS[platform](a.name));
+  let release = await getLatestRelease(ctx);
+  let asset = release.assets.find((a) => ASSET_MATCHERS[platform](a.name));
+  // A Teknodoz release may lack one platform (e.g. a failed Android signing step): fall back to upstream.
+  if (!asset && release.teknodoz) {
+    release = await getUpstreamRelease();
+    asset = release.assets.find((a) => ASSET_MATCHERS[platform](a.name));
+  }
   if (!asset) return new Response("Paket bulunamadı, lütfen biraz sonra tekrar deneyin.", { status: 502 });
   const upstream = await fetch(asset.url, { headers: { "User-Agent": "teknodoz-remote-worker" } });
   if (!upstream.ok || !upstream.body) return new Response("İndirme kaynağına ulaşılamadı.", { status: 502 });
