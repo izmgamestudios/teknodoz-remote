@@ -268,6 +268,8 @@ footer li a:hover{color:var(--fg)}
 
 const THEME_BOOT = `<script>try{var t=localStorage.getItem('td-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>`;
 
+const IT_PANEL_URL = "https://uzak.ortakofis.org";
+
 function header(active) {
   const a = (k) => (active === k ? ' class="active"' : "");
   return `<header class="site"><div class="wrap hdr">
@@ -281,6 +283,7 @@ function header(active) {
           <a class="mm-item" href="/dl/windows"><span class="i">⊞</span><span><b>Windows 10 / 11</b><span>Kurulum dosyası, sunucu ayarları hazır</span></span></a>
           <a class="mm-item" href="/dl/android"><span class="i">🤖</span><span><b>Android</b><span>APK · telefona kur, PC'ye bağlan</span></span></a>
           <a class="mm-item" href="/web/"><span class="i">🌐</span><span><b>Tarayıcıdan bağlan</b><span>Kurulum yok, her cihazdan</span></span></a>
+          <a class="mm-item" href="${IT_PANEL_URL}" rel="noopener"><span class="i">🏢</span><span><b>Kurumsal / IT paneli</b><span>Tüm ofis PC'lerini tek panelden yönet</span></span></a>
         </div>
         <div class="mm-col"><h6>Rehberler</h6>
           <a class="mm-item" href="/#nasil"><span class="i">⚡</span><span><b>Nasıl çalışır</b><span>3 adımda ilk bağlantı</span></span></a>
@@ -293,6 +296,7 @@ function header(active) {
     </div>
     <a href="/#indir"${a("indir")}>İndir</a>
     <a href="/web/"${a("web")}>Tarayıcıdan bağlan</a>
+    <a href="/#kurumsal">Kurumsal</a>
     <a href="/#guvenlik">Güvenlik</a>
     <a href="/#sss">SSS</a>
   </nav>
@@ -322,6 +326,7 @@ function footer(c) {
     <div><h5>Ürün</h5><ul>
       <li><a href="/dl/windows">Windows indir</a></li><li><a href="/dl/android">Android indir</a></li>
       <li><a href="/#telefon">Telefona bağlan</a></li><li><a href="/#ayarlar">Sunucu ayarları</a></li>
+      <li><a href="${IT_PANEL_URL}" rel="noopener">Kurumsal / IT paneli</a></li>
       <li><a href="https://github.com/${TD_REPO}" rel="noopener">Kaynak kodu</a></li>
       <li><a href="https://teknodoz-dijital-analiz.ortakofis.org/">Dijital Analiz</a></li></ul></div>
     <div><h5>İletişim</h5><ul>${contact}</ul></div>
@@ -413,6 +418,16 @@ function homePage(rel, contact) {
     </ol>
     <div class="card feat"><h3>Bilmen gerekenler</h3><p>Telefon yeniden başladığında Android güvenlik gereği servisi bir kez elle başlatmanı ister. Bazı bankacılık uygulamaları ekranı siyah gösterir; bu normaldir.</p></div>
   </div>
+</div></section>
+
+<section class="blk" id="kurumsal"><div class="wrap">
+  <div class="eyebrow">Kurumsal</div><h2>Ofisin tüm bilgisayarları tek panelde</h2><p class="sub">Tek tek ID ve parola yerine: cihazlara bir kez ajan kur, hepsini tarayıcıdan yönet. IT ekipleri ve çok şubeli ofisler için.</p>
+  <div class="grid3">
+    <div class="card feat"><h3>🖥️ Cihaz filosu</h3><p>Gruplar, çevrimiçi durumu, tek tıkla uzak masaüstü. Kullanıcı onayı ve yetki seviyeleri.</p></div>
+    <div class="card feat"><h3>⌨️ Terminal ve dosya</h3><p>Ekrana dokunmadan PowerShell, dosya aktarımı ve olay günlükleri. Kullanıcıyı rahatsız etmeden bakım.</p></div>
+    <div class="card feat"><h3>🛡️ Zorunlu 2FA</h3><p>İki adımlı doğrulama zorunlu, deneme sınırı ve şifreli günlük yedekler. Panel kendi sunucumuzda.</p></div>
+  </div>
+  <p style="text-align:center;margin-top:26px"><a class="btn primary" href="${IT_PANEL_URL}" rel="noopener">IT paneline git →</a></p>
 </div></section>
 
 <section class="blk" id="guvenlik"><div class="wrap">
