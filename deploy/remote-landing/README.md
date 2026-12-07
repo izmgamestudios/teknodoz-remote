@@ -7,4 +7,6 @@ and the branded browser client (`/web/` shell + `/web/app/` → web client via t
 - Contact links (footer + WhatsApp button) are read from Worker variables `CONTACT_EMAIL`, `CONTACT_PHONE`,
   `CONTACT_WHATSAPP` (digits, e.g. 90…); unset ones are hidden.
 
-Deploy: `npx wrangler deploy worker.js --name teknodoz-remote --compatibility-date 2026-12-01`
+Deploy: otomatik — `teknodoz` dalına `deploy/remote-landing/**` push edilince `.github/workflows/landing-deploy.yml` çalışır (repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Elle: `cd deploy/remote-landing && npx wrangler deploy` (ayarlar `wrangler.toml`).
+
+

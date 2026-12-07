@@ -1,0 +1,26 @@
+# deploy/remote-landing/wrangler.toml
+# Deployed by .github/workflows/landing-deploy.yml on push (branch teknodoz).
+name = "teknodoz-remote"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# Keep CONTACT_* / TURN_* variables set in the Cloudflare dashboard.
+keep_vars = true
+
+routes = [{ pattern = "remote.ortakofis.org", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "SHARE_ROOM"
+class_name = "ShareRoom"
+
+[[durable_objects.bindings]]
+name = "CONSENT_LOG"
+class_name = "ConsentLog"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShareRoom", "ConsentLog"]
+
+# Request logs off on purpose: WebSocket URLs carry the session code (KVKK data minimisation).
+[observability]
+enabled = false

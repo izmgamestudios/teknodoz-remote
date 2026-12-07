@@ -3,6 +3,11 @@
 // Landing page, pre-configured downloads, update manifest, and the branded browser client shell.
 // Contact details come from Worker variables (CONTACT_EMAIL, CONTACT_PHONE, CONTACT_WHATSAPP); unset ones are hidden.
 
+import { handleShareApi, ShareRoom, ConsentLog } from "./share.js";
+import { sharePageBody, watchPageBody, kvkkSharePageBody } from "./share-pages.js";
+
+export { ShareRoom, ConsentLog };
+
 const SERVER_HOST = "rustdesk.ortakofis.org";
 const SERVER_KEY = "6jgk7PhaAyWNdKEGm6vKBNuqwUKQS5oHeVWshDt7gP8=";
 const API_SERVER = "https://remote-api.ortakofis.org";
@@ -283,6 +288,7 @@ function header(active) {
           <a class="mm-item" href="/dl/windows"><span class="i">⊞</span><span><b>Windows 10 / 11</b><span>Kurulum dosyası, sunucu ayarları hazır</span></span></a>
           <a class="mm-item" href="/dl/android"><span class="i">🤖</span><span><b>Android</b><span>APK · telefona kur, PC'ye bağlan</span></span></a>
           <a class="mm-item" href="/web/"><span class="i">🌐</span><span><b>Tarayıcıdan bağlan</b><span>Kurulum yok, her cihazdan</span></span></a>
+          <a class="mm-item" href="/web/paylas"><span class="i">📤</span><span><b>Ekranını paylaş</b><span>Kurulumsuz destek al, sadece izleme</span></span></a>
           <a class="mm-item" href="${IT_PANEL_URL}" rel="noopener"><span class="i">🏢</span><span><b>Kurumsal / IT paneli</b><span>Tüm ofis PC'lerini tek panelden yönet</span></span></a>
         </div>
         <div class="mm-col"><h6>Rehberler</h6>
@@ -322,7 +328,8 @@ function footer(c) {
       <p class="note">Bağlantılar uçtan uca şifrelidir; görüntü ve dosyalar sunucuda saklanmaz.</p></div>
     <div><h5>Sayfalar</h5><ul>
       <li><a href="/">Ana Sayfa</a></li><li><a href="/#indir">İndir</a></li><li><a href="/web/">Tarayıcıdan bağlan</a></li>
-      <li><a href="/#nasil">Nasıl çalışır</a></li><li><a href="/#guvenlik">Güvenlik</a></li><li><a href="/#sss">SSS</a></li></ul></div>
+      <li><a href="/#nasil">Nasıl çalışır</a></li><li><a href="/#guvenlik">Güvenlik</a></li><li><a href="/#sss">SSS</a></li>
+      <li><a href="/web/paylas">Ekranını paylaş</a></li><li><a href="/kvkk/ekran-paylasimi">KVKK Aydınlatma Metni</a></li></ul></div>
     <div><h5>Ürün</h5><ul>
       <li><a href="/dl/windows">Windows indir</a></li><li><a href="/dl/android">Android indir</a></li>
       <li><a href="/#telefon">Telefona bağlan</a></li><li><a href="/#ayarlar">Sunucu ayarları</a></li>
@@ -472,8 +479,8 @@ function homePage(rel, contact) {
 function webPage(contact) {
   const body = `<main style="height:calc(100vh - 65px);display:flex;flex-direction:column">
   <div class="wrap" style="width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--border);flex-wrap:wrap">
-    <div style="display:flex;gap:10px;align-items:center;font-size:13.5px"><span class="tag ok">Tarayıcı istemcisi</span><span class="note">Bağlanmak istediğin cihazın <b>Kimlik</b> numarasını yaz, parolayı gir. Sunucu ayarları hazır.</span></div>
-    <div style="display:flex;gap:8px"><a class="btn" href="/#indir">Uygulamayı indir</a><button class="btn" id="fs" type="button">⛶ Tam ekran</button></div>
+    <div style="display:flex;gap:10px;align-items:center;font-size:13.5px"><span class="tag ok">Tarayıcı istemcisi</span><span class="note">Bağlanmak istediğin cihazın <b>Kimlik</b> numarasını yaz, parolayı gir. Tarayıcı yalnızca bağlanan taraf olabilir; destek almak için <b>Ekranımı paylaş</b>.</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/web/paylas" title="Kurulum gerekmez, karşı taraf sadece izler">📤 Ekranımı paylaş</a><a class="btn" href="/web/izle">👀 Paylaşılan ekranı izle</a><a class="btn" href="/#indir">Uygulamayı indir</a><button class="btn" id="fs" type="button">⛶ Tam ekran</button></div>
   </div>
   <iframe id="app" src="/web/app/" title="Teknodoz Remote tarayıcı istemcisi" style="flex:1;width:100%;border:0;background:#0b1220" allow="clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe>
 </main>`;
@@ -484,6 +491,18 @@ function webPage(contact) {
     body,
     contact,
   });
+}
+
+function sharePage(contact) {
+  return shell({ title: "Ekranını paylaş · Teknodoz Remote", description: "Kurulum yapmadan ekranını paylaş, destek veren kişi yalnızca izlesin.", active: "share", body: sharePageBody(), contact });
+}
+
+function watchPage(contact) {
+  return shell({ title: "Paylaşılan ekranı izle · Teknodoz Remote", description: "Kod ve PIN ile paylaşılan ekranı tarayıcıdan izle.", active: "share", body: watchPageBody(), contact });
+}
+
+function kvkkSharePage(contact) {
+  return shell({ title: "Ekran Paylaşımı Aydınlatma Metni · Teknodoz Remote", description: "KVKK md. 10 kapsamında ekran paylaşımı aydınlatma metni.", active: "kvkk", body: kvkkSharePageBody(contact), contact });
 }
 
 function htmlResponse(html) {
@@ -513,6 +532,10 @@ export default {
       if (p === "/web/" || p === "/web/index.html") return htmlResponse(webPage(contact));
       if (p === "/web/app") return Response.redirect(`${url.origin}/web/app/`, 301);
       if (p.startsWith("/web/app/") || p.startsWith("/hbbs") || p.startsWith("/hbbr")) return await handleWebApp(request, url);
+      if (p === "/web/paylas") return htmlResponse(sharePage(contact));
+      if (p === "/web/izle") return htmlResponse(watchPage(contact));
+      if (p === "/kvkk/ekran-paylasimi") return htmlResponse(kvkkSharePage(contact));
+      if (p.startsWith("/api/share/")) return await handleShareApi(request, env || {}, url);
       if (p.startsWith("/web/")) return Response.redirect(`${url.origin}/web/`, 302);
       if (p === "/dl/windows") return await handleDownload("windows", ctx);
       if (p === "/dl/android") return await handleDownload("android", ctx);
