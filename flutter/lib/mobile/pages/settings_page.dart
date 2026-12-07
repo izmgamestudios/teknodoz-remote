@@ -23,6 +23,7 @@ import '../widgets/dialog.dart';
 import 'home_page.dart';
 import 'mobile_keyboard_shortcuts_page.dart';
 import 'scan_page.dart';
+import '../../teknodoz/update_check.dart';
 
 class SettingsPage extends StatefulWidget implements PageShape {
   @override
@@ -1059,6 +1060,11 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
         SettingsSection(
           title: Text(translate("About")),
           tiles: [
+            SettingsTile(
+                onPressed: (context) => checkTeknodozUpdateManually(context),
+                title: const Text('Güncellemeleri denetle'),
+                value: Text('Teknodoz Remote v$kTeknodozVersion'),
+                leading: const Icon(Icons.system_update)),
             SettingsTile(
                 onPressed: (context) async {
                   await launchUrl(Uri.parse(url));

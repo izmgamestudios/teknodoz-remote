@@ -1,0 +1,21 @@
+name: Teknodoz Remote Release
+
+# Push a tag like `td-1` (matching kTeknodozBuild in flutter/lib/teknodoz/update_check.dart)
+# to build Android + Windows (and the rest of the upstream matrix) into a GitHub release.
+on:
+  push:
+    tags:
+      - "td-*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ github.ref_name }}
+      publish-update-metadata: false

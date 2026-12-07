@@ -8,6 +8,8 @@ import '../../common/widgets/chat_page.dart';
 import '../../models/platform_model.dart';
 import '../../models/state_model.dart';
 import 'connection_page.dart';
+import '../../teknodoz/devices_page.dart';
+import '../../teknodoz/update_check.dart';
 
 abstract class PageShape extends Widget {
   final String title = "";
@@ -43,6 +45,8 @@ class HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     initPages();
+    WidgetsBinding.instance.addPostFrameCallback(
+        (_) => checkTeknodozUpdateOnStartup(context));
   }
 
   void initPages() {
@@ -56,6 +60,7 @@ class HomePageState extends State<HomePage> {
       _chatPageTabIndex = _pages.length;
       _pages.addAll([ChatPage(type: ChatPageType.mobileMain), ServerPage()]);
     }
+    if (!bind.isIncomingOnly()) _pages.add(DevicesPage());
     _pages.add(SettingsPage());
   }
 
