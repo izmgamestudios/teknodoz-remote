@@ -84,7 +84,7 @@ async function getUpstreamRelease() {
 
 async function getLatestRelease(ctx) {
   const cache = caches.default;
-  const cacheKey = new Request("https://cache.internal/teknodoz-remote/release-v3");
+  const cacheKey = new Request("https://cache.internal/teknodoz-remote/release-v4");
   const hit = await cache.match(cacheKey);
   if (hit) return hit.json();
   let rel = null;
